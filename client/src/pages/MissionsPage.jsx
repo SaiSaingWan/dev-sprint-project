@@ -3,6 +3,7 @@ import { db } from '../config/firebase';
 import { collection, getDocs } from 'firebase/firestore';
 import SprintRunnerModal from '../components/SprintRunnerModal';
 import { Play, X, ShieldAlert, Sparkles } from 'lucide-react';
+import '../styles/MissionsPage.css';
 
 export default function MissionsPage() {
   const [scenarios, setScenarios] = useState([]);
@@ -52,8 +53,8 @@ export default function MissionsPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
-        <div className="text-sky-400 font-medium animate-pulse flex items-center space-x-2">
-          <Sparkles className="w-5 h-5 animate-spin" />
+        <div className="missions-loading-text font-bold animate-pulse flex items-center space-x-2">
+          <Sparkles className="missions-loading-icon w-5 h-5 animate-spin" />
           <span>Loading Scenarios from Firestore...</span>
         </div>
       </div>
@@ -65,20 +66,20 @@ export default function MissionsPage() {
       {/* PAGE HEADER */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-extrabold text-white tracking-tight">Scenario Test Catalog</h1>
-          <p className="text-slate-400 text-sm mt-1">Select a scenario to launch a timed assessment with interactive narrative decision trees.</p>
+          <h1 className="missions-title text-2xl font-extrabold tracking-tight">Scenario Test Catalog</h1>
+          <p className="missions-subtitle text-sm mt-1">
+            Select a scenario to launch a timed assessment with interactive narrative decision trees.
+          </p>
         </div>
 
         {/* FILTER PILLS */}
-        <div className="flex items-center space-x-1.5 bg-slate-900 p-1 border border-slate-800 rounded-xl self-start md:self-auto">
+        <div className="missions-filter-bar flex items-center space-x-1.5 p-1 rounded-xl self-start md:self-auto">
           {['All', 'Beginner', 'Intermediate', 'Advanced'].map((filter) => (
             <button
               key={filter}
               onClick={() => setActiveFilter(filter)}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition ${
-                activeFilter === filter
-                  ? 'bg-sky-600 text-white shadow-lg'
-                  : 'text-slate-400 hover:text-white'
+              className={`missions-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${
+                activeFilter === filter ? 'is-active' : ''
               }`}
             >
               {filter}
@@ -90,47 +91,47 @@ export default function MissionsPage() {
       {/* SCENARIO CARDS GRID */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {filteredScenarios.map((sc) => {
-          const diffColor =
+          const diffClass =
             sc.difficulty === 'Beginner'
-              ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
+              ? 'mission-diff-beginner'
               : sc.difficulty === 'Intermediate'
-              ? 'bg-amber-500/10 text-amber-400 border-amber-500/20'
-              : 'bg-rose-500/10 text-rose-400 border-rose-500/20';
+              ? 'mission-diff-intermediate'
+              : 'mission-diff-advanced';
 
           return (
             <div
               key={sc.firestoreId || sc.id}
-              className="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl flex flex-col justify-between space-y-4 hover:border-slate-700 transition"
+              className="mission-card rounded-2xl p-6 flex flex-col justify-between space-y-4"
             >
               <div>
                 <div className="flex justify-between items-start mb-2">
-                  <span className={`${diffColor} border text-[10px] font-extrabold px-2.5 py-1 rounded-full uppercase`}>
+                  <span className={`${diffClass} border text-[10px] font-extrabold px-2.5 py-1 rounded-full uppercase`}>
                     {sc.difficulty} • {sc.timeLimitMinutes || 15} Mins
                   </span>
-                  <span className="text-xs font-mono text-slate-500">10 Questions / Role</span>
+                  <span className="mission-meta-tag text-xs font-mono">10 Questions / Role</span>
                 </div>
-                <h3 className="text-xl font-bold text-white">{sc.title}</h3>
-                <p className="text-slate-400 text-xs mt-2 leading-relaxed">{sc.description}</p>
+                <h3 className="mission-card-title text-xl font-bold">{sc.title}</h3>
+                <p className="mission-card-desc text-xs mt-2 leading-relaxed">{sc.description}</p>
 
-                <div className="mt-4 bg-slate-950/60 p-3 rounded-xl border border-slate-800 space-y-1.5 text-xs">
-                  <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">
+                <div className="mission-roles-box mt-4 p-3 rounded-xl space-y-1.5 text-xs">
+                  <div className="mission-roles-heading text-[10px] font-bold uppercase tracking-wider mb-1">
                     Available Assessment Roles
                   </div>
-                  <div className="flex justify-between text-slate-300">
-                    <span>QA Engineer:</span> <strong className="text-emerald-400">10 Questions</strong>
+                  <div className="mission-role-row flex justify-between">
+                    <span>QA Engineer:</span> <strong className="mission-role-count-qa">10 Questions</strong>
                   </div>
-                  <div className="flex justify-between text-slate-300">
-                    <span>Software Tester:</span> <strong className="text-sky-400">10 Questions</strong>
+                  <div className="mission-role-row flex justify-between">
+                    <span>Software Tester:</span> <strong className="mission-role-count-tester">10 Questions</strong>
                   </div>
-                  <div className="flex justify-between text-slate-300">
-                    <span>Programmer:</span> <strong className="text-purple-400">10 Questions</strong>
+                  <div className="mission-role-row flex justify-between">
+                    <span>Project Manager:</span> <strong className="mission-role-count-prog">10 Questions</strong>
                   </div>
                 </div>
               </div>
 
               <button
                 onClick={() => handleOpenRoleModal(sc)}
-                className="w-full py-3 bg-sky-600 hover:bg-sky-500 text-white font-bold rounded-xl text-xs transition shadow-lg shadow-sky-600/20 flex items-center justify-center space-x-2"
+                className="mission-start-btn w-full py-3 font-extrabold rounded-full text-xs uppercase tracking-wider flex items-center justify-center space-x-2 cursor-pointer"
               >
                 <Play className="w-4 h-4 fill-current" />
                 <span>Select Role & Start Test</span>
@@ -142,37 +143,38 @@ export default function MissionsPage() {
 
       {/* MODAL 1: ROLE SELECTION MODAL */}
       {isRoleModalOpen && selectedScenario && (
-        <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 flex items-center justify-center p-4">
-          <div className="bg-slate-900 border border-slate-800 rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-5">
-            <div className="flex justify-between items-center border-b border-slate-800 pb-3">
+        <div className="mission-modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4">
+          <div className="mission-modal-card rounded-2xl max-w-lg w-full p-6 space-y-5">
+            <div className="mission-modal-header flex justify-between items-center pb-3">
               <div>
-                <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                <span className="mission-diff-intermediate px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase border">
                   {selectedScenario.difficulty}
                 </span>
-                <h3 className="font-extrabold text-white text-lg mt-1">{selectedScenario.title}</h3>
+                <h3 className="mission-card-title font-extrabold text-lg mt-1">{selectedScenario.title}</h3>
               </div>
-              <button onClick={() => setIsRoleModalOpen(false)} className="text-slate-400 hover:text-white">
+              <button
+                onClick={() => setIsRoleModalOpen(false)}
+                className="mission-modal-close cursor-pointer"
+              >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             <div>
-              <label className="text-xs font-bold text-slate-400 uppercase tracking-wider block mb-2">
+              <label className="mission-modal-label text-xs font-bold uppercase tracking-wider block mb-2">
                 Select Your Target Role:
               </label>
               <div className="space-y-3">
                 {[
                   { key: 'QA', title: 'QA Engineer', desc: 'Focus: Edge-cases & System Boundaries' },
                   { key: 'Tester', title: 'Software Tester', desc: 'Focus: Automated scripts & Assertions' },
-                  { key: 'Programmer', title: 'Programmer / Developer', desc: 'Focus: Hotfixes & DB Query Optimization' },
+                  { key: 'PM', title: 'Project Manager', desc: 'Focus: Incident Prioritization & Stakeholder Comms' },
                 ].map((r) => (
                   <label
                     key={r.key}
                     onClick={() => setSelectedRoleKey(r.key)}
-                    className={`flex items-center justify-between p-3.5 rounded-xl border cursor-pointer transition ${
-                      selectedRoleKey === r.key
-                        ? 'border-sky-500 bg-sky-950/30'
-                        : 'border-slate-800 bg-slate-950/60 hover:border-slate-700'
+                    className={`mission-role-option flex items-center justify-between p-3.5 rounded-xl cursor-pointer ${
+                      selectedRoleKey === r.key ? 'is-selected' : ''
                     }`}
                   >
                     <div className="flex items-center space-x-3">
@@ -181,11 +183,11 @@ export default function MissionsPage() {
                         name="selected-role"
                         checked={selectedRoleKey === r.key}
                         onChange={() => setSelectedRoleKey(r.key)}
-                        className="text-sky-600 focus:ring-0 accent-sky-500"
+                        className="accent-[var(--bg-navy)] focus:ring-0"
                       />
                       <div>
-                        <div className="font-bold text-sm text-white">{r.title}</div>
-                        <div className="text-[11px] text-slate-400">{r.desc}</div>
+                        <div className="mission-role-option-title font-bold text-sm">{r.title}</div>
+                        <div className="mission-role-option-desc text-[11px]">{r.desc}</div>
                       </div>
                     </div>
                   </label>
@@ -193,9 +195,9 @@ export default function MissionsPage() {
               </div>
             </div>
 
-            <div className="bg-slate-950 p-3 rounded-xl border border-slate-800 text-xs text-slate-300 space-y-1">
-              <p className="font-bold text-sky-400 flex items-center space-x-1">
-                <ShieldAlert className="w-4 h-4 mr-1 text-amber-400" /> Assessment Rules:
+            <div className="mission-rules-box p-3.5 rounded-xl text-xs space-y-1">
+              <p className="mission-rules-heading font-bold flex items-center space-x-1">
+                <ShieldAlert className="w-4 h-4 mr-1" /> Assessment Rules:
               </p>
               <p>• <strong>10 Sequential Crisis Questions</strong></p>
               <p>• Time Limit: <strong>{selectedScenario.timeLimitMinutes || 15} Minutes</strong></p>
@@ -204,13 +206,13 @@ export default function MissionsPage() {
             <div className="flex space-x-3">
               <button
                 onClick={() => setIsRoleModalOpen(false)}
-                className="w-1/3 py-2.5 bg-slate-800 text-slate-300 rounded-xl font-bold text-xs hover:bg-slate-700"
+                className="mission-cancel-btn w-1/3 py-2.5 rounded-full font-bold text-xs cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 onClick={handleStartRunner}
-                className="w-2/3 py-2.5 bg-sky-600 hover:bg-sky-500 text-white rounded-xl font-bold text-xs shadow-lg shadow-sky-600/20"
+                className="mission-start-btn w-2/3 py-2.5 rounded-full font-extrabold text-xs uppercase tracking-wider cursor-pointer"
               >
                 Start Scenario Test
               </button>

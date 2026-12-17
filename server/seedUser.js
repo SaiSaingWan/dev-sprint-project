@@ -9,13 +9,13 @@ const initialUser = {
   roleExp: {
     QA: 520,
     Tester: 650,
-    Programmer: 200
+    PM: 200
   },
   highScores: {
     "scen_pay_001_QA": 85,
     "scen_pay_001_Tester": 60,
     "scen_scope_002_Tester": 92,
-    "scen_scope_002_Programmer": 78
+    "scen_scope_002_PM": 78
   },
   createdAt: new Date(),
   updatedAt: new Date()

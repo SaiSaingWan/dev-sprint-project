@@ -1,0 +1,227 @@
+/* src/styles/SprintRunnerModal.css */
+
+/* Backdrop & Outer Modal Shell */
+.runner-backdrop {
+  background-color: rgba(20, 34, 74, 0.78);
+  backdrop-filter: blur(8px);
+}
+
+.runner-modal-shell {
+  background-color: var(--bg-surface);
+  border: 2px solid var(--border-gold);
+  box-shadow: 0 24px 60px rgba(20, 34, 74, 0.4);
+}
+
+/* Navy Top Header */
+.runner-header {
+  background-color: var(--bg-navy);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1.5px, transparent 1.5px);
+  background-size: 16px 16px;
+  border-bottom: 2px solid var(--border-gold);
+  color: var(--text-on-navy);
+}
+
+.runner-role-badge {
+  background-color: rgba(248, 193, 68, 0.16);
+  border: 1px solid rgba(248, 193, 68, 0.45);
+  color: var(--accent-gold);
+}
+
+.runner-title {
+  color: var(--text-on-navy);
+}
+
+.runner-timer-pill {
+  background-color: var(--bg-navy-sub);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--accent-gold);
+}
+
+/* Dynamic Health & Morale Bar */
+.runner-status-bar {
+  background-color: var(--bg-navy-deep);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.runner-status-label {
+  color: var(--text-on-navy-muted);
+}
+
+.runner-status-divider {
+  color: rgba(255, 255, 255, 0.2);
+}
+
+.runner-status-ok {
+  color: #34d399;
+}
+
+.runner-status-warn {
+  color: #fbbf24;
+}
+
+.runner-status-danger {
+  color: #fb7185;
+}
+
+/* Standardized Score Theme Classes (<50 Red, 50-80 Amber, >80 Green) */
+.runner-score-red {
+  color: #fb7185;
+}
+
+.runner-score-amber {
+  color: #fbbf24;
+}
+
+.runner-score-green {
+  color: #34d399;
+}
+
+.runner-score-pill-red {
+  background-color: rgba(244, 63, 94, 0.16);
+  border: 1px solid rgba(244, 63, 94, 0.45);
+  color: #fb7185;
+}
+
+.runner-score-pill-amber {
+  background-color: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  color: #fbbf24;
+}
+
+.runner-score-pill-green {
+  background-color: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  color: #34d399;
+}
+
+/* Body & Question Content */
+.runner-body {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+.runner-act-label {
+  color: var(--bg-navy);
+}
+
+.runner-q-counter {
+  color: var(--text-secondary);
+}
+
+.runner-prompt {
+  color: var(--text-primary);
+}
+
+/* Answer Option Cards */
+.runner-option-card {
+  background-color: var(--bg-surface-muted);
+  border: 1.5px solid var(--border-light);
+  color: var(--text-primary);
+  transition: all 0.15s ease;
+}
+
+.runner-option-card:hover {
+  border-color: var(--bg-navy-sub);
+  background-color: #eef4ff;
+}
+
+.runner-option-card.is-selected {
+  background-color: #eef4ff;
+  border-color: var(--bg-navy);
+  box-shadow: 0 4px 14px rgba(30, 50, 104, 0.14);
+}
+
+.runner-option-text {
+  color: var(--text-secondary);
+}
+
+.runner-option-card.is-selected .runner-option-text {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.runner-option-check {
+  color: var(--bg-navy);
+}
+
+.runner-empty-msg {
+  color: var(--text-secondary);
+}
+
+/* Game Over State */
+.runner-gameover-icon {
+  background-color: #fee2e2;
+  color: #dc2626;
+  border: 2px solid #fca5a5;
+}
+
+.runner-gameover-title {
+  color: #dc2626;
+}
+
+.runner-gameover-desc {
+  color: var(--text-secondary);
+}
+
+.runner-gameover-tag {
+  color: #b91c1c;
+}
+
+.runner-gameover-box {
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+}
+
+.runner-gameover-box-label {
+  color: var(--text-secondary);
+}
+
+.runner-gameover-box-value {
+  color: #dc2626;
+}
+
+.runner-gameover-btn {
+  background-color: #dc2626;
+  color: #ffffff;
+  transition: background-color 0.15s ease;
+}
+
+.runner-gameover-btn:hover {
+  background-color: #b91c1c;
+}
+
+/* Footer Navigation Toolbar */
+.runner-footer {
+  background-color: var(--bg-surface-muted);
+  border-top: 1px solid var(--border-light);
+}
+
+.runner-next-btn {
+  background-color: var(--accent-gold);
+  color: var(--accent-gold-text);
+  box-shadow: 0 4px 12px rgba(248, 193, 68, 0.35);
+  transition: all 0.15s ease;
+}
+
+.runner-next-btn:hover {
+  background-color: var(--accent-gold-hover);
+  transform: translateY(-1px);
+}
+
+.runner-next-btn.is-submit {
+  background-color: #059669;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3);
+}
+
+.runner-next-btn.is-submit:hover {
+  background-color: #047857;
+}
+
+.runner-next-btn.is-disabled {
+  background-color: #e2e8f0;
+  color: #94a3b8;
+  box-shadow: none;
+  cursor: not-allowed;
+  transform: none;
+}

@@ -1,0 +1,155 @@
+/* src/styles/ReportsPage.css */
+
+/* Loading State */
+.reports-loading-text {
+  color: var(--bg-navy);
+}
+
+.reports-loading-icon {
+  color: var(--accent-gold);
+}
+
+/* Page Header */
+.reports-title {
+  color: var(--text-primary);
+}
+
+.reports-subtitle {
+  color: var(--text-secondary);
+}
+
+/* Main Archive Container Card */
+.reports-archive-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-card);
+}
+
+.reports-section-heading {
+  color: var(--text-primary);
+}
+
+.reports-section-icon {
+  color: var(--bg-navy);
+}
+
+/* Accordion Item */
+.reports-accordion-item {
+  background-color: var(--bg-surface-muted);
+  border: 1px solid var(--border-light);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.reports-accordion-item:hover {
+  border-color: var(--bg-navy-sub);
+}
+
+.reports-accordion-trigger {
+  transition: background-color 0.15s ease;
+}
+
+.reports-accordion-trigger:hover {
+  background-color: #eef4ff;
+}
+
+.reports-diff-badge {
+  background-color: #e0f2fe;
+  color: #0369a1;
+  border: 1px solid #7dd3fc;
+}
+
+.reports-scenario-title {
+  color: var(--text-primary);
+}
+
+.reports-roles-count {
+  color: var(--bg-navy);
+}
+
+.reports-chevron {
+  color: var(--text-secondary);
+}
+
+/* Expanded 3-Role Breakdown Container */
+.reports-accordion-body {
+  border-top: 1px solid var(--border-light);
+  background-color: var(--bg-surface);
+}
+
+/* Individual Role Record Card */
+.reports-role-card {
+  border: 1.5px solid var(--border-light);
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.reports-role-card.is-played {
+  background-color: var(--bg-surface-muted);
+  border-color: var(--bg-navy);
+  cursor: pointer;
+}
+
+.reports-role-card.is-played:hover {
+  border-color: var(--border-gold);
+  box-shadow: var(--shadow-navy);
+  transform: translateY(-2px);
+}
+
+.reports-role-card.is-unplayed {
+  background-color: var(--bg-surface-muted);
+  border-color: var(--border-light);
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.reports-role-title {
+  color: var(--text-primary);
+}
+
+/* Completion Status Pills */
+.reports-status-completed {
+  background-color: #dcfce7;
+  color: #15803d;
+  border: 1px solid #86efac;
+}
+
+.reports-status-unplayed {
+  background-color: #e2e8f0;
+  color: var(--text-secondary);
+}
+
+/* Score Readout */
+.reports-score-label {
+  color: var(--text-secondary);
+}
+
+.reports-score-value {
+  color: var(--bg-navy);
+}
+
+.reports-score-max {
+  color: var(--text-secondary);
+}
+
+/* Certificate Action Button */
+.reports-cert-btn {
+  background-color: var(--accent-gold);
+  color: var(--accent-gold-text);
+  box-shadow: 0 3px 10px rgba(248, 193, 68, 0.35);
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.reports-cert-btn:hover {
+  background-color: var(--accent-gold-hover);
+  transform: translateY(-1px);
+}
+
+.reports-unplayed-hint {
+  color: var(--text-secondary);
+}
+
+/* Empty State */
+.reports-empty-state {
+  background-color: var(--bg-surface-muted);
+  border: 1px solid var(--border-light);
+  color: var(--text-secondary);
+}

@@ -1,0 +1,250 @@
+/* src/styles/ProgressPage.css */
+
+/* Loading State */
+.progress-loading-text {
+  color: var(--bg-navy);
+}
+
+.progress-loading-icon {
+  color: var(--accent-gold);
+}
+
+/* Header & Top KPI Cards */
+.progress-title {
+  color: var(--text-primary);
+}
+
+.progress-subtitle {
+  color: var(--text-secondary);
+}
+
+.progress-kpi-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-card);
+}
+
+.progress-kpi-label {
+  color: var(--text-secondary);
+}
+
+.progress-kpi-value-sky {
+  color: #0284c7;
+}
+
+.progress-kpi-value-emerald {
+  color: #059669;
+}
+
+.progress-kpi-value-purple {
+  color: #7c3aed;
+}
+
+/* Elevated White Analytics Cards */
+.progress-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-card);
+}
+
+.progress-card-heading {
+  color: var(--text-primary);
+}
+
+.progress-card-subtext {
+  color: var(--text-secondary);
+}
+
+/* Donut Gauge Typography & Linear Track */
+.progress-donut-track {
+  stroke: #e2e8f0;
+}
+
+.progress-donut-pct {
+  color: var(--text-primary);
+}
+
+.progress-donut-tier {
+  color: var(--text-secondary);
+}
+
+.progress-role-title {
+  color: var(--text-primary);
+}
+
+.progress-role-exp-line {
+  color: var(--text-secondary);
+}
+
+.progress-linear-track {
+  background-color: var(--bg-surface-muted);
+  border: 1px solid var(--border-light);
+}
+
+.progress-role-footer {
+  color: var(--text-secondary);
+}
+
+.progress-role-footer strong {
+  color: var(--text-primary);
+}
+
+/* Role Color Utilities (Light-Surface High Contrast) */
+.role-text-qa {
+  color: #059669;
+}
+.role-bg-qa {
+  background-color: #10b981;
+}
+.role-badge-qa {
+  background-color: #dcfce7;
+  border-color: #86efac;
+  color: #15803d;
+}
+
+.role-text-tester {
+  color: #0284c7;
+}
+.role-bg-tester {
+  background-color: #0ea5e9;
+}
+.role-badge-tester {
+  background-color: #e0f2fe;
+  border-color: #7dd3fc;
+  color: #0369a1;
+}
+
+.role-text-pm {
+  color: #7c3aed;
+}
+.role-bg-pm {
+  background-color: #8b5cf6;
+}
+.role-badge-pm {
+  background-color: #f3e8ff;
+  border-color: #d8b4fe;
+  color: #6b21a8;
+}
+
+/* Radar Chart Card Footer & SVG Theme */
+.progress-radar-footer {
+  border-top: 1px solid var(--border-light);
+}
+
+.progress-radar-label {
+  color: var(--text-secondary);
+}
+
+.radar-grid-line {
+  stroke: #cbd5e1;
+}
+
+.radar-axis-spoke {
+  stroke: #94a3b8;
+}
+
+.radar-polygon {
+  fill: rgba(30, 50, 104, 0.16);
+  stroke: var(--bg-navy);
+}
+
+.radar-node {
+  stroke: #ffffff;
+}
+
+.radar-axis-label {
+  fill: var(--text-primary);
+}
+
+/* Grouped Bar Chart & Sparkline */
+.progress-legend {
+  color: var(--text-secondary);
+}
+
+.progress-bar-title {
+  color: var(--text-primary);
+}
+
+.progress-bar-meta {
+  color: var(--text-secondary);
+}
+
+.progress-bar-track {
+  background-color: var(--bg-surface-muted);
+  border: 1px solid var(--border-light);
+}
+
+.progress-sparkline-divider {
+  border-top: 1px solid var(--border-light);
+}
+
+.progress-sparkline-baseline {
+  stroke: #cbd5e1;
+}
+
+.progress-sparkline-line {
+  stroke: var(--bg-navy);
+}
+
+.progress-sparkline-node {
+  fill: #ffffff;
+  stroke: var(--accent-gold);
+}
+
+.progress-sparkline-score {
+  fill: var(--bg-navy);
+}
+
+.progress-sparkline-label {
+  fill: var(--text-secondary);
+}
+
+/* Scenario High-Score Matrix Table */
+.progress-table-head {
+  border-bottom: 1.5px solid var(--border-light);
+  color: var(--text-secondary);
+}
+
+.progress-table-body {
+  color: var(--text-primary);
+}
+
+.progress-table-row {
+  border-bottom: 1px solid var(--border-light);
+  transition: background-color 0.15s ease;
+}
+
+.progress-table-row:hover {
+  background-color: var(--bg-surface-muted);
+}
+
+.progress-table-title {
+  color: var(--text-primary);
+}
+
+.progress-table-diff {
+  color: var(--text-secondary);
+}
+
+.progress-score-empty {
+  color: #94a3b8;
+}
+
+/* Status Badges */
+.status-badge-mastered {
+  background-color: #dcfce7;
+  color: #15803d;
+  border: 1px solid #86efac;
+}
+
+.status-badge-progress {
+  background-color: #e0f2fe;
+  color: #0369a1;
+  border: 1px solid #7dd3fc;
+}
+
+.status-badge-pending {
+  background-color: var(--bg-surface-muted);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-light);
+}

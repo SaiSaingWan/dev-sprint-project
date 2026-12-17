@@ -1,184 +1,97 @@
-.counter {
-  font-size: 16px;
-  padding: 5px 10px;
-  border-radius: 5px;
-  color: var(--accent);
-  background: var(--accent-bg);
-  border: 2px solid transparent;
-  transition: border-color 0.3s;
-  margin-bottom: 24px;
+/* App Shell & Navigation Styles (uses variables from src/styles/theme.css) */
 
-  &:hover {
-    border-color: var(--accent-border);
-  }
-  &:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
+.app-shell {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
 }
 
-.hero {
-  position: relative;
-
-  .base,
-  .framework,
-  .vite {
-    inset-inline: 0;
-    margin: 0 auto;
-  }
-
-  .base {
-    width: 170px;
-    position: relative;
-    z-index: 0;
-  }
-
-  .framework,
-  .vite {
-    position: absolute;
-  }
-
-  .framework {
-    z-index: 1;
-    top: 34px;
-    height: 28px;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)
-      scale(1.4);
-  }
-
-  .vite {
-    z-index: 0;
-    top: 107px;
-    height: 26px;
-    width: auto;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)
-      scale(0.8);
-  }
+/* Top Command Header */
+.app-header {
+  background-color: var(--bg-navy);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1.5px, transparent 1.5px);
+  background-size: 16px 16px;
+  border-bottom: 2px solid var(--border-gold);
+  color: var(--text-on-navy);
+  box-shadow: 0 4px 20px rgba(20, 34, 74, 0.18);
 }
 
-#center {
-  display: flex;
-  flex-direction: column;
-  gap: 25px;
-  place-content: center;
-  place-items: center;
-  flex-grow: 1;
-
-  @media (max-width: 1024px) {
-    padding: 32px 20px 24px;
-    gap: 18px;
-  }
+.app-brand-badge {
+  background-color: var(--accent-gold);
+  color: var(--accent-gold-text);
+  box-shadow: 0 2px 10px rgba(248, 193, 68, 0.35);
 }
 
-#next-steps {
-  display: flex;
-  border-top: 1px solid var(--border);
-  text-align: left;
-
-  & > div {
-    flex: 1 1 0;
-    padding: 32px;
-    @media (max-width: 1024px) {
-      padding: 24px 20px;
-    }
-  }
-
-  .icon {
-    margin-bottom: 16px;
-    width: 22px;
-    height: 22px;
-  }
-
-  @media (max-width: 1024px) {
-    flex-direction: column;
-    text-align: center;
-  }
+.app-brand-accent {
+  color: var(--accent-gold);
 }
 
-#docs {
-  border-right: 1px solid var(--border);
-
-  @media (max-width: 1024px) {
-    border-right: none;
-    border-bottom: 1px solid var(--border);
-  }
+.app-exp-pill {
+  background-color: var(--bg-navy-sub);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--text-on-navy);
 }
 
-#next-steps ul {
-  list-style: none;
-  padding: 0;
-  display: flex;
-  gap: 8px;
-  margin: 32px 0 0;
-
-  .logo {
-    height: 18px;
-  }
-
-  a {
-    color: var(--text-h);
-    font-size: 16px;
-    border-radius: 6px;
-    background: var(--social-bg);
-    display: flex;
-    padding: 6px 12px;
-    align-items: center;
-    gap: 8px;
-    text-decoration: none;
-    transition: box-shadow 0.3s;
-
-    &:hover {
-      box-shadow: var(--shadow);
-    }
-    .button-icon {
-      height: 18px;
-      width: 18px;
-    }
-  }
-
-  @media (max-width: 1024px) {
-    margin-top: 20px;
-    flex-wrap: wrap;
-    justify-content: center;
-
-    li {
-      flex: 1 1 calc(50% - 8px);
-    }
-
-    a {
-      width: 100%;
-      justify-content: center;
-      box-sizing: border-box;
-    }
-  }
+.app-exp-label {
+  color: var(--text-on-navy-muted);
 }
 
-#spacer {
-  height: 88px;
-  border-top: 1px solid var(--border);
-  @media (max-width: 1024px) {
-    height: 48px;
-  }
+.app-exp-value {
+  color: var(--accent-gold);
 }
 
-.ticks {
-  position: relative;
-  width: 100%;
+.app-profile-btn {
+  background-color: var(--bg-navy-sub);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--text-on-navy);
+  transition: all 0.15s ease;
+}
 
-  &::before,
-  &::after {
-    content: '';
-    position: absolute;
-    top: -4.5px;
-    border: 5px solid transparent;
-  }
+.app-profile-btn:hover {
+  background-color: var(--accent-gold);
+  color: var(--accent-gold-text);
+  border-color: var(--accent-gold);
+}
 
-  &::before {
-    left: 0;
-    border-left-color: var(--border);
-  }
-  &::after {
-    right: 0;
-    border-right-color: var(--border);
-  }
+/* Desktop Sidebar */
+.app-sidebar {
+  background-color: var(--bg-surface);
+  border-right: 1px solid var(--border-light);
+}
+
+.app-nav-heading {
+  color: var(--text-secondary);
+}
+
+.app-nav-item {
+  color: var(--text-secondary);
+  transition: all 0.15s ease;
+}
+
+.app-nav-item:hover {
+  background-color: var(--bg-surface-muted);
+  color: var(--bg-navy);
+}
+
+.app-nav-item.is-active {
+  background-color: var(--bg-navy);
+  color: var(--accent-gold);
+  box-shadow: 0 6px 16px -4px rgba(30, 50, 104, 0.35);
+}
+
+/* Mobile Bottom Navigation Dock (Matches Mobile Mockup) */
+.app-mobile-nav {
+  background-color: var(--bg-navy);
+  border-top: 2px solid var(--border-gold);
+}
+
+.app-mobile-nav-item {
+  color: var(--text-on-navy-muted);
+  transition: all 0.15s ease;
+}
+
+.app-mobile-nav-item.is-active {
+  background-color: var(--accent-gold);
+  color: var(--accent-gold-text);
+  border-radius: 9999px;
+  padding: 0.35rem 0.85rem;
 }

@@ -1,0 +1,232 @@
+/* src/styles/CertificateModal.css */
+
+/* Backdrop & Outer Modal Shell */
+.cert-modal-backdrop {
+  background-color: rgba(15, 23, 42, 0.8);
+  backdrop-filter: blur(8px);
+}
+
+.cert-modal-shell {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.45);
+}
+
+.cert-close-btn {
+  background-color: var(--bg-surface-muted);
+  border: 1px solid var(--border-light);
+  color: var(--text-secondary);
+  transition: all 0.15s ease;
+}
+
+.cert-close-btn:hover {
+  background-color: #1e293b;
+  color: #ffffff;
+  border-color: #1e293b;
+}
+
+/* ========================================================= */
+/* CERTIFICATE CANVAS & FULL-CARD THEMES                     */
+/* ========================================================= */
+
+.cert-canvas-card {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1.5px, transparent 1.5px);
+  background-size: 18px 18px;
+  color: #f8fafc;
+  transition: all 0.2s ease;
+}
+
+/* --- FAIL THEME (< 50): RED --- */
+.cert-canvas-card.theme-red {
+  background-color: #3b0a14; /* deep crimson */
+  border: 3px solid #f43f5e;
+  box-shadow: 0 18px 40px rgba(225, 29, 72, 0.28);
+}
+
+.cert-canvas-card.theme-red .cert-glow-top {
+  background-color: rgba(244, 63, 94, 0.22);
+}
+
+.cert-canvas-card.theme-red .cert-glow-bottom {
+  background-color: rgba(251, 113, 133, 0.14);
+}
+
+.cert-canvas-card.theme-red .cert-brand-text,
+.cert-canvas-card.theme-red .cert-hero-score,
+.cert-canvas-card.theme-red .cert-verified-badge {
+  color: #fb7185;
+}
+
+.cert-canvas-card.theme-red .cert-award-box {
+  background-color: rgba(244, 63, 94, 0.18);
+  border: 1.5px solid rgba(251, 113, 133, 0.5);
+  color: #fb7185;
+}
+
+.cert-canvas-card.theme-red .cert-scenario-panel,
+.cert-canvas-card.theme-red .cert-hero-score-box,
+.cert-canvas-card.theme-red .cert-metric-box {
+  background-color: rgba(80, 14, 28, 0.72);
+  border: 1px solid rgba(251, 113, 133, 0.25);
+}
+
+.cert-canvas-card.theme-red .cert-rank-pill {
+  background-color: rgba(244, 63, 94, 0.2);
+  border: 1px solid rgba(251, 113, 133, 0.5);
+  color: #fda4af;
+}
+
+/* --- PASS THEME (50 - 79): AMBER / ORANGE --- */
+.cert-canvas-card.theme-amber {
+  background-color: #5c3104; /* deep warm amber/orange */
+  border: 3px solid #f59e0b;
+  box-shadow: 0 18px 40px rgba(217, 119, 6, 0.28);
+}
+
+.cert-canvas-card.theme-amber .cert-glow-top {
+  background-color: rgba(251, 191, 36, 0.24);
+}
+
+.cert-canvas-card.theme-amber .cert-glow-bottom {
+  background-color: rgba(249, 115, 22, 0.18);
+}
+
+.cert-canvas-card.theme-amber .cert-brand-text,
+.cert-canvas-card.theme-amber .cert-hero-score,
+.cert-canvas-card.theme-amber .cert-verified-badge {
+  color: #fbbf24;
+}
+
+.cert-canvas-card.theme-amber .cert-award-box {
+  background-color: rgba(245, 158, 11, 0.2);
+  border: 1.5px solid rgba(251, 191, 36, 0.55);
+  color: #fbbf24;
+}
+
+.cert-canvas-card.theme-amber .cert-scenario-panel,
+.cert-canvas-card.theme-amber .cert-hero-score-box,
+.cert-canvas-card.theme-amber .cert-metric-box {
+  background-color: rgba(69, 34, 4, 0.72);
+  border: 1px solid rgba(251, 191, 36, 0.28);
+}
+
+.cert-canvas-card.theme-amber .cert-rank-pill {
+  background-color: rgba(245, 158, 11, 0.22);
+  border: 1px solid rgba(251, 191, 36, 0.5);
+  color: #fde68a;
+}
+
+/* --- HIGH PASS THEME (>= 80): GREEN --- */
+.cert-canvas-card.theme-green {
+  background-color: #06372c;
+  border: 3px solid #34d399;
+  box-shadow: 0 18px 40px rgba(5, 150, 105, 0.28);
+}
+
+.cert-canvas-card.theme-green .cert-glow-top {
+  background-color: rgba(52, 211, 153, 0.2);
+}
+
+.cert-canvas-card.theme-green .cert-glow-bottom {
+  background-color: rgba(16, 185, 129, 0.14);
+}
+
+.cert-canvas-card.theme-green .cert-brand-text,
+.cert-canvas-card.theme-green .cert-hero-score,
+.cert-canvas-card.theme-green .cert-verified-badge {
+  color: #34d399;
+}
+
+.cert-canvas-card.theme-green .cert-award-box {
+  background-color: rgba(52, 211, 153, 0.18);
+  border: 1.5px solid rgba(52, 211, 153, 0.5);
+  color: #34d399;
+}
+
+.cert-canvas-card.theme-green .cert-scenario-panel,
+.cert-canvas-card.theme-green .cert-hero-score-box,
+.cert-canvas-card.theme-green .cert-metric-box {
+  background-color: rgba(4, 47, 38, 0.72);
+  border: 1px solid rgba(52, 211, 153, 0.25);
+}
+
+.cert-canvas-card.theme-green .cert-rank-pill {
+  background-color: rgba(52, 211, 153, 0.18);
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  color: #a7f3d0;
+}
+
+/* ========================================================= */
+/* SHARED INNER TYPOGRAPHY & STRUCTURE                       */
+/* ========================================================= */
+
+.cert-header-bar {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.cert-official-label,
+.cert-subtitle,
+.cert-scenario-name,
+.cert-rank-sub,
+.cert-metric-label,
+.cert-issued-label {
+  color: #cbd5e1;
+}
+
+.cert-title,
+.cert-role-title,
+.cert-issued-name {
+  color: #ffffff;
+}
+
+/* Secondary Metric Values */
+.cert-metric-health,
+.cert-metric-morale {
+  color: #f1f5f9;
+}
+
+/* Footer Signature */
+.cert-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* Download Button Variants */
+.cert-download-btn {
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.cert-download-btn:hover {
+  transform: translateY(-1px);
+}
+
+.cert-download-btn.theme-red {
+  background-color: #e11d48;
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(225, 29, 72, 0.35);
+}
+
+.cert-download-btn.theme-red:hover {
+  background-color: #be123c;
+}
+
+.cert-download-btn.theme-amber {
+  background-color: #f59e0b;
+  color: #451a03;
+  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+}
+
+.cert-download-btn.theme-amber:hover {
+  background-color: #d97706;
+  color: #ffffff;
+}
+
+.cert-download-btn.theme-green {
+  background-color: #10b981;
+  color: #022c22;
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+}
+
+.cert-download-btn.theme-green:hover {
+  background-color: #059669;
+  color: #ffffff;
+}

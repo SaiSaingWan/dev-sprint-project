@@ -1,18 +1,53 @@
 import { useState } from 'react';
 import { recordSprintAttempt } from '../services/userService';
 import CertificateModal from './CertificateModal';
-import { Clock, ArrowRight, CheckCircle2, AlertOctagon, RotateCcw } from 'lucide-react';
+import QuestionRenderer from './questions/QuestionRenderer';
+import { calculateFinalSprintScore } from '../utils/scoreUtils';
+import { useAntiCheat } from '../hooks/useAntiCheat';
+import {
+  Clock,
+  ArrowRight,
+  AlertOctagon,
+  RotateCcw,
+  ShieldAlert,
+  Maximize2,
+} from 'lucide-react';
+import '../styles/SprintRunnerModal.css';
 
 export default function SprintRunnerModal({ scenario, roleKey, onClose }) {
   const [currentQuestionIdx, setCurrentQuestionIdx] = useState(0);
   const [selectedAnswers, setSelectedAnswers] = useState({});
-  
+
   const [isFinished, setIsFinished] = useState(false);
   const [isGameOver, setIsGameOver] = useState(false);
+  const [isViolationFail, setIsViolationFail] = useState(false);
   const [finalScore, setFinalScore] = useState(0);
 
   const currentQuestions = scenario?.roles?.[roleKey]?.questions || [];
   const currentQuestion = currentQuestions[currentQuestionIdx];
+
+  // Built-in browser Anti-Cheat APIs (Visibility, Blur, Fullscreen)
+  const {
+    warnings,
+    maxWarnings,
+    lastViolation,
+    isFullscreen,
+    enterFullscreen,
+    exitFullscreen,
+    clearLastViolation,
+  } = useAntiCheat({
+    enabled: !isFinished,
+    maxWarnings: 3,
+    onViolation: ({ reason, count }) => {
+      console.log(`Anti-cheat warning ${count}/3: ${reason}`);
+    },
+    onMaxViolations: () => {
+      exitFullscreen();
+      setIsViolationFail(true);
+      setIsGameOver(true);
+      setIsFinished(true);
+    },
+  });
 
   // Cumulative Health & Morale Calculator
   const calculateMetrics = (upToIdx) => {
@@ -68,20 +103,22 @@ export default function SprintRunnerModal({ scenario, roleKey, onClose }) {
     if (nextMetrics.healthHP === 0) {
       setIsGameOver(true);
       setIsFinished(true);
+      exitFullscreen();
       return;
     }
 
     if (currentQuestionIdx + 1 < currentQuestions.length) {
       setCurrentQuestionIdx((prev) => prev + 1);
     } else {
-      let calculatedScore = 0;
-      currentQuestions.forEach((_, idx) => {
-        const opt = selectedAnswers[idx];
-        if (opt) calculatedScore += opt.points || 0;
-      });
+      // Combine Health (0-100) and Morale (mapped 0-100) into the final median score
+      const { finalScore: combinedScore } = calculateFinalSprintScore(
+        nextMetrics.healthLabel,
+        nextMetrics.moraleLabel
+      );
 
-      setFinalScore(calculatedScore);
+      setFinalScore(combinedScore);
       setIsFinished(true);
+      exitFullscreen();
 
       try {
         await recordSprintAttempt({
@@ -89,9 +126,10 @@ export default function SprintRunnerModal({ scenario, roleKey, onClose }) {
           scenarioId: scenario.id || scenario.firestoreId,
           scenarioTitle: scenario.title,
           role: roleKey,
-          score: calculatedScore,
+          score: combinedScore,
           healthStatus: nextMetrics.healthLabel,
           moraleStatus: nextMetrics.moraleLabel,
+          warnings,
         });
       } catch (err) {
         console.error('Failed to save attempt to Firestore:', err);
@@ -102,7 +140,7 @@ export default function SprintRunnerModal({ scenario, roleKey, onClose }) {
   const selectedOptionForCurrent = selectedAnswers[currentQuestionIdx];
   const finalMetrics = calculateMetrics(currentQuestions.length);
 
-  // Render shared CertificateModal upon victory with isPostSprint set to true
+  // Render shared CertificateModal upon completion with isPostSprint set to true
   if (isFinished && !isGameOver) {
     return (
       <CertificateModal
@@ -112,6 +150,7 @@ export default function SprintRunnerModal({ scenario, roleKey, onClose }) {
           score: finalScore,
           healthStatus: finalMetrics.healthLabel,
           moraleStatus: finalMetrics.moraleLabel,
+          warnings,
         }}
         isPostSprint={true}
         onClose={onClose}
@@ -120,57 +159,119 @@ export default function SprintRunnerModal({ scenario, roleKey, onClose }) {
   }
 
   return (
-    <div className="fixed inset-0 bg-slate-950/95 z-50 flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
-      <div className="bg-slate-900 border border-slate-800 rounded-2xl max-w-3xl w-full h-[90vh] flex flex-col shadow-2xl overflow-hidden my-auto">
-        
+    <div className="runner-backdrop fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
+      <div className="runner-modal-shell rounded-2xl max-w-3xl w-full h-[90vh] flex flex-col overflow-hidden my-auto">
+
         {/* Header */}
         {!isFinished && (
-          <div className="bg-slate-900 p-4 border-b border-slate-800 space-y-3">
+          <div className="runner-header p-4 space-y-3">
             <div className="flex justify-between items-center">
               <div>
-                <span className="bg-sky-500/20 text-sky-300 border border-sky-500/30 text-[10px] font-bold px-2.5 py-0.5 rounded uppercase">
+                <span className="runner-role-badge text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase">
                   {roleKey} Mode
                 </span>
-                <h3 className="font-extrabold text-white text-base mt-0.5">{scenario.title}</h3>
+                <h3 className="runner-title font-extrabold text-base mt-1">{scenario.title}</h3>
               </div>
 
-              <div className="bg-slate-950 border border-slate-700 text-sky-400 font-mono font-bold text-xs sm:text-sm px-3 py-1.5 rounded-xl flex items-center space-x-1.5">
-                <Clock className="w-4 h-4" />
-                <span>{scenario.timeLimitMinutes || 15}:00</span>
+              <div className="flex items-center space-x-2">
+                {!isFullscreen && (
+                  <button
+                    onClick={enterFullscreen}
+                    title="Enter Fullscreen"
+                    className="px-2.5 py-1.5 rounded-full bg-slate-800 text-slate-200 hover:bg-slate-700 text-xs font-bold flex items-center space-x-1 cursor-pointer"
+                  >
+                    <Maximize2 className="w-3.5 h-3.5" />
+                    <span className="hidden sm:inline">Fullscreen</span>
+                  </button>
+                )}
+
+                <div className="runner-timer-pill font-mono font-bold text-xs sm:text-sm px-3 py-1.5 rounded-full flex items-center space-x-1.5">
+                  <Clock className="w-4 h-4" />
+                  <span>{scenario.timeLimitMinutes || 15}:00</span>
+                </div>
               </div>
             </div>
 
+            {/* Anti-Cheat Warning Banner */}
+            {lastViolation && (
+              <div className="p-3 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-200 flex items-center justify-between gap-3 text-xs">
+                <div className="flex items-center space-x-2">
+                  <ShieldAlert className="w-4 h-4 text-rose-400 shrink-0" />
+                  <span>
+                    <strong>Warning {warnings}/{maxWarnings}:</strong> {lastViolation.reason}. Stay on this screen!
+                  </span>
+                </div>
+                <div className="flex items-center space-x-2 shrink-0">
+                  {!isFullscreen && (
+                    <button
+                      onClick={() => {
+                        enterFullscreen();
+                        clearLastViolation();
+                      }}
+                      className="px-2.5 py-1 rounded-lg bg-rose-500 text-white font-bold flex items-center space-x-1 cursor-pointer"
+                    >
+                      <Maximize2 className="w-3 h-3" />
+                      <span>Fullscreen</span>
+                    </button>
+                  )}
+                  <button
+                    onClick={clearLastViolation}
+                    className="text-rose-300 hover:text-white font-bold cursor-pointer"
+                  >
+                    Dismiss
+                  </button>
+                </div>
+              </div>
+            )}
+
             {/* Dynamic Status Bar */}
-            <div className="flex items-center justify-between bg-slate-950 px-3.5 py-2 rounded-xl border border-slate-800 text-xs font-mono">
+            <div className="runner-status-bar flex items-center justify-between px-3.5 py-2 rounded-xl text-xs font-mono">
               <div className="flex items-center space-x-1.5">
-                <span className="text-slate-400 font-sans text-[11px]">Health:</span>
+                <span className="runner-status-label font-sans text-[11px]">Health:</span>
                 <span
                   className={`font-bold ${
                     currentHealth.includes('STABLE')
-                      ? 'text-emerald-400'
+                      ? 'runner-status-ok'
                       : currentHealth.includes('DEGRADED')
-                      ? 'text-amber-400'
-                      : 'text-rose-400'
+                      ? 'runner-status-warn'
+                      : 'runner-status-danger'
                   }`}
                 >
                   {currentHealth}
                 </span>
               </div>
 
-              <div className="text-slate-800">|</div>
+              <div className="runner-status-divider">|</div>
 
               <div className="flex items-center space-x-1.5">
-                <span className="text-slate-400 font-sans text-[11px]">Morale:</span>
+                <span className="runner-status-label font-sans text-[11px]">Morale:</span>
                 <span
                   className={`font-bold ${
                     currentMorale === 'CONFIDENT'
-                      ? 'text-emerald-400'
+                      ? 'runner-status-ok'
                       : currentMorale === 'ANXIOUS'
-                      ? 'text-amber-400'
-                      : 'text-rose-400'
+                      ? 'runner-status-warn'
+                      : 'runner-status-danger'
                   }`}
                 >
                   {currentMorale}
+                </span>
+              </div>
+
+              <div className="runner-status-divider">|</div>
+
+              <div className="flex items-center space-x-1.5">
+                <span className="runner-status-label font-sans text-[11px]">Warnings:</span>
+                <span
+                  className={`font-bold ${
+                    warnings === 0
+                      ? 'runner-status-ok'
+                      : warnings < maxWarnings
+                      ? 'runner-status-warn'
+                      : 'runner-status-danger'
+                  }`}
+                >
+                  {warnings}/{maxWarnings}
                 </span>
               </div>
             </div>
@@ -178,80 +279,79 @@ export default function SprintRunnerModal({ scenario, roleKey, onClose }) {
         )}
 
         {/* Dynamic Content Body */}
-        <div className="flex-1 p-4 sm:p-6 overflow-y-auto flex flex-col justify-between">
+        <div className="runner-body flex-1 p-4 sm:p-6 overflow-y-auto flex flex-col justify-between">
           {!isFinished ? (
             currentQuestion ? (
               <div className="space-y-6">
                 <div className="flex justify-between items-center">
-                  <span className="text-xs font-bold text-sky-400 tracking-wider uppercase">
+                  <span className="runner-act-label text-xs font-extrabold tracking-wider uppercase">
                     {currentQuestion.actTitle || `ACT ${Math.ceil((currentQuestionIdx + 1) / 3)}`}
                   </span>
-                  <span className="text-xs text-slate-400 font-mono">
+                  <span className="runner-q-counter text-xs font-mono">
                     Question {currentQuestionIdx + 1} of {currentQuestions.length}
                   </span>
                 </div>
 
-                <h3 className="text-lg md:text-xl font-bold text-white leading-relaxed">
+                <h3 className="runner-prompt text-lg md:text-xl font-bold leading-relaxed">
                   {currentQuestion.prompt}
                 </h3>
 
-                <div className="space-y-3">
-                  {currentQuestion.options?.map((opt, idx) => {
-                    const isSelected = selectedOptionForCurrent?.text === opt.text;
-
-                    return (
-                      <button
-                        key={idx}
-                        onClick={() => handleSelectOption(opt)}
-                        className={`w-full text-left p-4 rounded-xl border transition-all flex items-start justify-between space-x-3 ${
-                          isSelected
-                            ? 'bg-sky-950/60 border-sky-500 shadow-lg shadow-sky-500/10'
-                            : 'bg-slate-800/80 hover:bg-slate-800 border-slate-700'
-                        }`}
-                      >
-                        <span
-                          className={`text-xs md:text-sm leading-snug ${
-                            isSelected ? 'text-white font-semibold' : 'text-slate-300'
-                          }`}
-                        >
-                          {opt.text}
-                        </span>
-                        {isSelected && (
-                          <CheckCircle2 className="w-5 h-5 text-sky-400 shrink-0 mt-0.5" />
-                        )}
-                      </button>
-                    );
-                  })}
-                </div>
+                {/* Renders MCQ, Reorder Steps, or Fill in the Code */}
+                <QuestionRenderer
+                  question={currentQuestion}
+                  value={selectedOptionForCurrent}
+                  onChange={handleSelectOption}
+                />
               </div>
             ) : (
-              <div className="text-center py-10 text-slate-400">No questions available for this role.</div>
+              <div className="runner-empty-msg text-center py-10">
+                No questions available for this role.
+              </div>
             )
           ) : (
-            /* GAME OVER STATE */
+            /* GAME OVER STATE (Health Crash OR Max Anti-Cheat Violations) */
             <div className="text-center py-8 space-y-5 my-auto">
-              <div className="w-16 h-16 bg-rose-500/20 text-rose-500 rounded-full flex items-center justify-center mx-auto text-3xl border border-rose-500/40 animate-bounce">
-                <AlertOctagon className="w-8 h-8" />
+              <div className="runner-gameover-icon w-16 h-16 rounded-full flex items-center justify-center mx-auto text-3xl animate-bounce">
+                {isViolationFail ? (
+                  <ShieldAlert className="w-8 h-8" />
+                ) : (
+                  <AlertOctagon className="w-8 h-8" />
+                )}
               </div>
               <div>
-                <h3 className="text-2xl font-black text-rose-500 tracking-tight">CRITICAL SYSTEM COLLAPSE!</h3>
-                <p className="text-slate-400 text-xs mt-1 max-w-md mx-auto">
-                  System Health hit 0%. Multiple risky decisions caused cascading database locks and total API downtime.
+                <h3 className="runner-gameover-title text-2xl font-black tracking-tight">
+                  {isViolationFail
+                    ? 'ASSESSMENT TERMINATED!'
+                    : 'CRITICAL SYSTEM COLLAPSE!'}
+                </h3>
+                <p className="runner-gameover-desc text-xs mt-1 max-w-md mx-auto">
+                  {isViolationFail
+                    ? `You reached ${maxWarnings}/${maxWarnings} focus warnings (leaving the sprint tab, switching windows, or exiting fullscreen). Please retry while staying on the assessment screen.`
+                    : 'System Health hit 0%. Multiple risky decisions caused cascading database locks and total API downtime.'}
                 </p>
-                <div className="mt-2 text-xs font-mono font-bold text-rose-400">
-                  💀 Production Wrecker <span className="text-slate-400 font-normal">(Game Over — Rollback Required)</span>
+                <div className="runner-gameover-tag mt-2 text-xs font-mono font-bold">
+                  {isViolationFail ? '🚨 Focus Violation' : '💀 Production Wrecker'}{' '}
+                  <span className="runner-gameover-desc font-normal">
+                    {isViolationFail
+                      ? '(Auto-Ended — 3/3 Warnings)'
+                      : '(Game Over — Rollback Required)'}
+                  </span>
                 </div>
               </div>
 
-              <div className="bg-slate-950 p-4 rounded-xl border border-slate-800 max-w-sm mx-auto">
-                <span className="text-[10px] text-slate-400 uppercase font-bold">Sprint Result</span>
-                <div className="text-lg font-bold text-rose-400 mt-1">INCIDENT FAILED</div>
+              <div className="runner-gameover-box p-4 rounded-xl max-w-sm mx-auto">
+                <span className="runner-gameover-box-label text-[10px] uppercase font-bold">
+                  Sprint Result
+                </span>
+                <div className="runner-gameover-box-value text-lg font-bold mt-1">
+                  {isViolationFail ? 'DISQUALIFIED' : 'INCIDENT FAILED'}
+                </div>
               </div>
 
               <div className="space-y-2 max-w-sm mx-auto pt-4">
                 <button
                   onClick={onClose}
-                  className="w-full py-3 bg-rose-600 hover:bg-rose-500 text-white font-bold rounded-xl text-xs transition shadow-lg shadow-rose-600/20 flex items-center justify-center space-x-2"
+                  className="runner-gameover-btn w-full py-3 font-bold rounded-full text-xs uppercase tracking-wider flex items-center justify-center space-x-2 cursor-pointer"
                 >
                   <RotateCcw className="w-4 h-4" />
                   <span>Return to Missions Catalog</span>
@@ -263,20 +363,22 @@ export default function SprintRunnerModal({ scenario, roleKey, onClose }) {
 
         {/* Footer Navigation Toolbar */}
         {!isFinished && (
-          <div className="bg-slate-900 border-t border-slate-800 p-4 flex justify-end items-center">
+          <div className="runner-footer p-4 flex justify-end items-center">
             <button
               onClick={handleNext}
               disabled={!selectedOptionForCurrent}
-              className={`px-6 py-2.5 rounded-xl font-bold text-xs flex items-center space-x-2 transition shadow-lg ${
+              className={`runner-next-btn px-6 py-2.5 rounded-full font-extrabold text-xs uppercase tracking-wider flex items-center space-x-2 cursor-pointer ${
                 !selectedOptionForCurrent
-                  ? 'bg-slate-800 text-slate-500 cursor-not-allowed opacity-50'
+                  ? 'is-disabled'
                   : currentQuestionIdx + 1 === currentQuestions.length
-                  ? 'bg-emerald-600 hover:bg-emerald-500 text-white shadow-emerald-600/20'
-                  : 'bg-sky-600 hover:bg-sky-500 text-white shadow-sky-600/20'
+                  ? 'is-submit'
+                  : ''
               }`}
             >
               <span>
-                {currentQuestionIdx + 1 === currentQuestions.length ? 'Submit Assessment' : 'Next Question'}
+                {currentQuestionIdx + 1 === currentQuestions.length
+                  ? 'Submit Assessment'
+                  : 'Next Question'}
               </span>
               <ArrowRight className="w-4 h-4" />
             </button>

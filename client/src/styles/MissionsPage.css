@@ -1,0 +1,208 @@
+/* src/styles/MissionsPage.css */
+
+/* Loading State */
+.missions-loading-text {
+  color: var(--bg-navy);
+}
+
+.missions-loading-icon {
+  color: var(--accent-gold);
+}
+
+/* Page Header */
+.missions-title {
+  color: var(--text-primary);
+}
+
+.missions-subtitle {
+  color: var(--text-secondary);
+}
+
+/* Difficulty Filter Bar */
+.missions-filter-bar {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-card);
+}
+
+.missions-filter-btn {
+  color: var(--text-secondary);
+  transition: all 0.15s ease;
+}
+
+.missions-filter-btn:hover {
+  color: var(--bg-navy);
+  background-color: var(--bg-surface-muted);
+}
+
+.missions-filter-btn.is-active {
+  background-color: var(--bg-navy);
+  color: var(--accent-gold);
+  box-shadow: 0 4px 12px rgba(30, 50, 104, 0.25);
+}
+
+/* Scenario Catalog Cards */
+.mission-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.mission-card:hover {
+  border-color: var(--bg-navy);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-navy);
+}
+
+.mission-meta-tag {
+  color: var(--text-secondary);
+}
+
+.mission-card-title {
+  color: var(--text-primary);
+}
+
+.mission-card-desc {
+  color: var(--text-secondary);
+}
+
+/* Difficulty Badges (High-contrast light-surface pills) */
+.mission-diff-beginner {
+  background-color: #dcfce7;
+  color: #15803d;
+  border-color: #86efac;
+}
+
+.mission-diff-intermediate {
+  background-color: #fef3c7;
+  color: #b45309;
+  border-color: #fcd34d;
+}
+
+.mission-diff-advanced {
+  background-color: #fee2e2;
+  color: #b91c1c;
+  border-color: #fca5a5;
+}
+
+/* Inner Role Breakdown Box */
+.mission-roles-box {
+  background-color: var(--bg-surface-muted);
+  border: 1px solid var(--border-light);
+}
+
+.mission-roles-heading {
+  color: var(--text-secondary);
+}
+
+.mission-role-row {
+  color: var(--text-primary);
+}
+
+.mission-role-count-qa {
+  color: #059669;
+}
+
+.mission-role-count-tester {
+  color: #0284c7;
+}
+
+.mission-role-count-prog {
+  color: #7c3aed;
+}
+
+/* Primary Action Button (Tactical Gold CTA) */
+.mission-start-btn {
+  background-color: var(--accent-gold);
+  color: var(--accent-gold-text);
+  box-shadow: 0 4px 12px rgba(248, 193, 68, 0.35);
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.mission-start-btn:hover {
+  background-color: var(--accent-gold-hover);
+  transform: translateY(-1px);
+}
+
+/* Role Selection Modal */
+.mission-modal-backdrop {
+  background-color: rgba(20, 34, 74, 0.72);
+  backdrop-filter: blur(6px);
+}
+
+.mission-modal-card {
+  background-color: var(--bg-surface);
+  border: 2px solid var(--border-gold);
+  color: var(--text-primary);
+  box-shadow: 0 20px 45px rgba(20, 34, 74, 0.35);
+}
+
+.mission-modal-header {
+  border-bottom: 1px solid var(--border-light);
+}
+
+.mission-modal-close {
+  color: var(--text-secondary);
+  transition: color 0.15s ease;
+}
+
+.mission-modal-close:hover {
+  color: var(--text-primary);
+}
+
+.mission-modal-label {
+  color: var(--text-secondary);
+}
+
+/* Role Radio Option Cards */
+.mission-role-option {
+  background-color: var(--bg-surface-muted);
+  border: 1.5px solid var(--border-light);
+  transition: all 0.15s ease;
+}
+
+.mission-role-option:hover {
+  border-color: var(--bg-navy-sub);
+}
+
+.mission-role-option.is-selected {
+  background-color: #eef4ff;
+  border-color: var(--bg-navy);
+  box-shadow: 0 4px 12px rgba(30, 50, 104, 0.12);
+}
+
+.mission-role-option-title {
+  color: var(--text-primary);
+}
+
+.mission-role-option-desc {
+  color: var(--text-secondary);
+}
+
+/* Assessment Rules Banner Inside Modal */
+.mission-rules-box {
+  background-color: var(--bg-navy);
+  color: var(--text-on-navy-muted);
+}
+
+.mission-rules-heading {
+  color: var(--accent-gold);
+}
+
+.mission-rules-box strong {
+  color: var(--text-on-navy);
+}
+
+/* Modal Footer Buttons */
+.mission-cancel-btn {
+  background-color: var(--bg-surface-muted);
+  border: 1px solid var(--border-light);
+  color: var(--text-secondary);
+  transition: all 0.15s ease;
+}
+
+.mission-cancel-btn:hover {
+  background-color: #e2e8f0;
+  color: var(--text-primary);
+}

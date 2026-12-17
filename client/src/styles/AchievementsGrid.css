@@ -1,0 +1,90 @@
+/* src/styles/AchievementsGrid.css */
+
+/* Main Container Card */
+.achievements-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-card);
+}
+
+.achievements-heading {
+  color: var(--text-primary);
+}
+
+.achievements-heading-icon {
+  color: #d97706; /* Warm Gold/Amber */
+}
+
+.achievements-counter-pill {
+  background-color: var(--bg-navy);
+  color: var(--accent-gold);
+  border: 1px solid var(--bg-navy-sub);
+}
+
+/* Individual Badge Card */
+.badge-card {
+  border: 1.5px solid var(--border-light);
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.badge-card.is-unlocked {
+  background-color: var(--bg-surface-muted);
+  border-color: var(--border-gold);
+  box-shadow: 0 4px 12px rgba(229, 179, 66, 0.14);
+}
+
+.badge-card.is-unlocked:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(30, 50, 104, 0.12);
+}
+
+.badge-card.is-locked {
+  background-color: var(--bg-surface-muted);
+  border-color: var(--border-light);
+  opacity: 0.55;
+}
+
+/* Badge Icon Box */
+.badge-icon-box.is-unlocked {
+  background-color: var(--bg-navy);
+  color: var(--accent-gold);
+}
+
+.badge-icon-box.is-locked {
+  background-color: #e2e8f0;
+  color: var(--text-secondary);
+}
+
+/* Status Pill */
+.badge-status-pill.is-unlocked {
+  background-color: #dcfce7;
+  color: #15803d;
+  border: 1px solid #86efac;
+}
+
+.badge-status-pill.is-locked {
+  background-color: #e2e8f0;
+  color: var(--text-secondary);
+}
+
+/* Badge Text */
+.badge-title {
+  color: var(--text-primary);
+}
+
+.badge-desc {
+  color: var(--text-secondary);
+}
+
+/* See More / Show Less Toggle Button */
+.achievements-toggle-btn {
+  background-color: var(--bg-surface-muted);
+  border: 1px solid var(--border-light);
+  color: var(--bg-navy);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.achievements-toggle-btn:hover {
+  background-color: #eef4ff;
+  border-color: var(--bg-navy);
+}

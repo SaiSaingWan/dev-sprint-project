@@ -1,0 +1,102 @@
+/* src/styles/ProfilePage.css */
+
+/* Loading State */
+.profile-loading-text {
+  color: var(--bg-navy);
+}
+
+.profile-loading-icon {
+  color: var(--accent-gold);
+}
+
+/* Header */
+.profile-title {
+  color: var(--text-primary);
+}
+
+.profile-subtitle {
+  color: var(--text-secondary);
+}
+
+/* Main Identity Card */
+.profile-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-card);
+}
+
+/* Avatar Container */
+.profile-avatar {
+  background-color: var(--bg-navy);
+  border: 2.5px solid var(--border-gold);
+  color: var(--accent-gold);
+  box-shadow: 0 6px 16px rgba(30, 50, 104, 0.2);
+}
+
+.profile-name {
+  color: var(--text-primary);
+}
+
+.profile-meta-list {
+  color: var(--text-secondary);
+}
+
+.profile-meta-icon {
+  color: var(--bg-navy);
+}
+
+/* Combined Career EXP Pill */
+.profile-exp-pill {
+  background-color: var(--bg-surface-muted);
+  border: 1px solid var(--border-light);
+  color: var(--text-secondary);
+}
+
+.profile-exp-pill strong {
+  color: var(--bg-navy);
+}
+
+/* Lifetime Rank Featured Navy Box */
+.profile-rank-box {
+  background-color: var(--bg-navy);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1.5px, transparent 1.5px);
+  background-size: 16px 16px;
+  border: 2px solid var(--border-gold);
+  color: var(--text-on-navy);
+  box-shadow: var(--shadow-navy);
+}
+
+.profile-rank-label {
+  color: var(--text-on-navy-muted);
+}
+
+.profile-rank-icon {
+  color: var(--accent-gold);
+}
+
+.profile-rank-tier-badge {
+  background-color: rgba(248, 193, 68, 0.16);
+  border: 1px solid rgba(248, 193, 68, 0.45);
+  color: var(--accent-gold);
+}
+
+.profile-rank-title {
+  color: var(--accent-gold);
+}
+
+/* Rank Progress Track & Fill */
+.profile-rank-track {
+  background-color: rgba(255, 255, 255, 0.16);
+}
+
+.profile-rank-fill {
+  background-color: var(--accent-gold);
+}
+
+.profile-rank-footer {
+  color: var(--text-on-navy-muted);
+}
+
+.profile-rank-max {
+  color: var(--accent-gold);
+}

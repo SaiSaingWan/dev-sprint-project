@@ -28,23 +28,29 @@ const scenarios = [
           },
           {
             questionId: 2,
+            type: "reorder",
             actTitle: "ACT 1: Reproduction",
-            prompt: "Failures occur only when multiple users purchase the same item concurrently. How do you reproduce this edge-case?",
-            options: [
-              { text: "A. Script a concurrent load test simulating 50 parallel requests targeting identical inventory IDs.", points: 10, health: "90% (STABLE)", morale: "CONFIDENT" },
-              { text: "B. Rapidly refresh the checkout page on two browser tabs simultaneously.", points: 6, health: "75% (DEGRADED)", morale: "ANXIOUS" },
-              { text: "C. Mark inventory count as 0 to stop further orders while investigating.", points: 2, health: "40% (CRITICAL)", morale: "PANICKED" }
+            prompt: "Arrange these steps in the right order to reproduce the concurrent checkout race condition:",
+            items: [
+              "Inspect database logs for negative stock values",
+              "Configure load tool to target the same inventory ID",
+              "Reset test item stock to 1 in staging DB",
+              "Fire 50 parallel POST /checkout requests"
+            ],
+            correctOrder: [
+              "Reset test item stock to 1 in staging DB",
+              "Configure load tool to target the same inventory ID",
+              "Fire 50 parallel POST /checkout requests",
+              "Inspect database logs for negative stock values"
             ]
           },
           {
             questionId: 3,
-            actTitle: "ACT 1: Boundary Boundary Testing",
-            prompt: "Concurrency causes inventory to dip into negative values (-1, -2). What contract assertion is missing?",
-            options: [
-              { text: "A. Assert DB constraint check `stock_quantity >= 0` and atomic decrements.", points: 10, health: "90% (STABLE)", morale: "CONFIDENT" },
-              { text: "B. Recommend adding frontend validation to block the submit button after one click.", points: 6, health: "70% (DEGRADED)", morale: "ANXIOUS" },
-              { text: "C. Ignore negative counts temporarily if payment authorization succeeds.", points: 2, health: "30% (CRITICAL)", morale: "PANICKED" }
-            ]
+            type: "fill_code",
+            actTitle: "ACT 1: Boundary Testing",
+            prompt: "Complete the PostgreSQL query to lock the selected inventory row until the transaction finishes:",
+            codeTemplate: "SELECT * FROM inventory\nWHERE id = $1\nFOR ___;",
+            correctAnswer: "UPDATE"
           },
           {
             questionId: 4,
@@ -224,9 +230,9 @@ const scenarios = [
           }
         ]
       },
-      Programmer: {
-        roleTitle: "Programmer / Developer",
-        focus: "Hotfixes, DB query optimization, lock handling",
+      PM: {
+        roleTitle: "Project Manager",
+        focus: "Incident prioritization, timelines, & stakeholder comms",
         questions: [
           {
             questionId: 1,
@@ -556,9 +562,9 @@ const scenarios = [
           }
         ]
       },
-      Programmer: {
-        roleTitle: "Programmer / Developer",
-        focus: "Feature flags & debt isolation",
+      PM: {
+        roleTitle: "Project Manager",
+        focus: "Incident prioritization, timelines, & stakeholder comms",
         questions: [
           {
             questionId: 1,
@@ -645,7 +651,7 @@ const scenarios = [
             actTitle: "ACT 3: Dead Code Cleanup",
             prompt: "Release succeeded with feature flag enabled. Old code path is now obsolete. What is your cleanup protocol?",
             options: [
-              { text: "A. Schedule Tech Debt ticket for next sprint to remove old code path and retire feature flag flag entry.", points: 10, health: "95% (STABLE)", morale: "CONFIDENT" },
+              { text: "A. Schedule Tech Debt ticket for next sprint to remove old code path and retire feature flag entry.", points: 10, health: "95% (STABLE)", morale: "CONFIDENT" },
               { text: "B. Delete old code immediately directly on production server via SSH.", points: 2, health: "15% (CRITICAL)", morale: "PANICKED" },
               { text: "C. Leave flag code in codebase indefinitely.", points: 6, health: "70% (DEGRADED)", morale: "ANXIOUS" }
             ]
@@ -849,7 +855,7 @@ const scenarios = [
           {
             questionId: 7,
             actTitle: "ACT 3: Connection Timeout Assertions",
-            prompt: "Migration lock causes application connection pool pool to throw timeouts. How do you automate verification of recovery state?",
+            prompt: "Migration lock causes application connection pool to throw timeouts. How do you automate verification of recovery state?",
             options: [
               { text: "A. Automate post-migration sanity script asserting backend connection pool recovers and active connections drop to idle baseline.", points: 10, health: "85% (STABLE)", morale: "CONFIDENT" },
               { text: "B. Manually restart backend web app containers.", points: 6, health: "60% (DEGRADED)", morale: "ANXIOUS" },
@@ -888,9 +894,9 @@ const scenarios = [
           }
         ]
       },
-      Programmer: {
-        roleTitle: "Programmer / Developer",
-        focus: "Index creation & non-blocking migrations",
+      PM: {
+        roleTitle: "Project Manager",
+        focus: "Incident prioritization, timelines, & stakeholder comms",
         questions: [
           {
             questionId: 1,

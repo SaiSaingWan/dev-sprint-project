@@ -28,7 +28,7 @@ export async function getOrCreateUserProfile(userId = 'user_test_client') {
       roleExp: {
         QA: 0,
         Tester: 0,
-        Programmer: 0,
+        PM: 0,
       },
       highScores: {},
       createdAt: serverTimestamp(),

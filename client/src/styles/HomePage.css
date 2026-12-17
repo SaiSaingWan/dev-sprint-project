@@ -1,0 +1,154 @@
+/* src/styles/HomePage.css */
+
+/* Loading State */
+.home-loading-text {
+  color: var(--bg-navy);
+}
+
+.home-loading-icon {
+  color: var(--accent-gold);
+}
+
+/* 1. Latest Scenario / Ajarn Announcement Banner */
+.home-hero-banner {
+  background-color: var(--bg-navy);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1.5px, transparent 1.5px);
+  background-size: 16px 16px;
+  border: 2px solid var(--border-gold);
+  color: var(--text-on-navy);
+  box-shadow: var(--shadow-navy);
+}
+
+.home-announcement-badge {
+  background-color: rgba(248, 193, 68, 0.16);
+  color: var(--accent-gold);
+  border: 1px solid rgba(248, 193, 68, 0.45);
+}
+
+.home-hero-title {
+  color: var(--text-on-navy);
+}
+
+.home-hero-desc {
+  color: var(--text-on-navy-muted);
+}
+
+.home-hero-cta {
+  background-color: var(--accent-gold);
+  color: var(--accent-gold-text);
+  box-shadow: 0 4px 14px rgba(248, 193, 68, 0.35);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.home-hero-cta:hover {
+  background-color: var(--accent-gold-hover);
+  transform: translateY(-1px);
+}
+
+/* 2. Elevated White Cards (Leaderboard & Sprint Summary) */
+.home-surface-card {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-card);
+}
+
+.home-section-title {
+  color: var(--text-primary);
+}
+
+/* Leaderboard Rows */
+.home-lb-row {
+  background-color: var(--bg-surface-muted);
+  border: 1px solid var(--border-light);
+  transition: border-color 0.15s ease;
+}
+
+.home-lb-row.is-current-user {
+  background-color: #eef4ff;
+  border: 1.5px solid var(--bg-navy);
+}
+
+.home-rank-badge {
+  background-color: var(--bg-navy-sub);
+  color: var(--text-on-navy);
+}
+
+.home-rank-badge.rank-1 {
+  background-color: var(--accent-gold);
+  color: var(--accent-gold-text);
+}
+
+.home-rank-badge.rank-2 {
+  background-color: #cbd5e1;
+  color: var(--text-primary);
+}
+
+.home-rank-badge.rank-3 {
+  background-color: #d97706;
+  color: #ffffff;
+}
+
+.home-you-pill {
+  background-color: var(--bg-navy);
+  color: var(--accent-gold);
+}
+
+.home-player-name {
+  color: var(--text-primary);
+}
+
+.home-player-id {
+  color: var(--text-secondary);
+}
+
+.home-player-exp {
+  color: var(--bg-navy);
+}
+
+.home-empty-state {
+  background-color: var(--bg-surface-muted);
+  border: 1px solid var(--border-light);
+  color: var(--text-secondary);
+}
+
+/* 3. Player Sprint Summary Stat Boxes */
+.home-stat-box-featured {
+  background-color: var(--bg-navy);
+  color: var(--text-on-navy);
+}
+
+.home-stat-box-featured .stat-label {
+  color: var(--text-on-navy-muted);
+}
+
+.home-stat-box-featured .stat-value {
+  color: var(--accent-gold);
+}
+
+.home-stat-box {
+  background-color: var(--bg-surface-muted);
+  border: 1px solid var(--border-light);
+}
+
+.home-stat-label {
+  color: var(--text-secondary);
+}
+
+.home-stat-value {
+  color: var(--text-primary);
+}
+
+.home-stat-highlight {
+  color: var(--accent-sky);
+}
+
+.home-secondary-btn {
+  background-color: var(--bg-navy);
+  color: var(--text-on-navy);
+  transition: background-color 0.15s ease;
+}
+
+.home-secondary-btn:hover {
+  background-color: var(--bg-navy-deep);
+}
