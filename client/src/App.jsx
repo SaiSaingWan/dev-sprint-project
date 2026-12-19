@@ -89,7 +89,7 @@ export default function App() {
       </div>
 
       {/* FLOATING MASCOT GAME GUIDE */}
-      <MascotGuide currentPage={activeTab} />
+      <MascotGuide currentPage={activeTab} onNavigate={setActiveTab} />
 
       {/* MOBILE BOTTOM NAVIGATION BAR */}
       <nav className="app-mobile-nav md:hidden flex justify-around items-center py-2.5 px-2 sticky bottom-0 z-30">

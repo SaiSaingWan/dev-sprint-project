@@ -95,3 +95,34 @@
   border-radius: 9999px;
   padding: 0.35rem 0.85rem;
 }
+@keyframes mascot-idle {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes mascot-talking {
+  0%, 100% {
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-6px) scale(1.04) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-1px) scale(0.99) rotate(0deg);
+  }
+  75% {
+    transform: translateY(-5px) scale(1.03) rotate(2deg);
+  }
+}
+
+.mascot-idle {
+  animation: mascot-idle 2.8s ease-in-out infinite;
+}
+
+.mascot-talking {
+  animation: mascot-talking 0.45s ease-in-out infinite;
+}
