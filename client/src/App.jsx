@@ -1,5 +1,10 @@
-import { useState } from 'react';
-import { Zap, User, Home, Target, TrendingUp, UserCheck, FileText } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { onAuthStateChanged } from 'firebase/auth';
+import { doc, onSnapshot } from 'firebase/firestore';
+import { Zap, User, Home, Target, TrendingUp, UserCheck, FileText, LogOut, Settings } from 'lucide-react';
+import { auth, db } from './config/firebase';
+import { logOut } from './services/authService';
+import AuthScreen from './components/AuthScreen';
 import './styles/theme.css';
 import './App.css';
 import HomePage from './pages/HomePage';
@@ -7,10 +12,47 @@ import MissionsPage from './pages/MissionsPage';
 import ProgressPage from './pages/ProgressPage';
 import ProfilePage from './pages/ProfilePage';
 import ReportsPage from './pages/ReportsPage';
+import SettingsPage from './pages/SettingsPage';
 import MascotGuide from './components/MascotGuide';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('home');
+  const [user, setUser] = useState(null);
+  const [authLoading, setAuthLoading] = useState(true);
+  const [totalExp, setTotalExp] = useState(0);
+
+  useEffect(() => {
+    const unsub = onAuthStateChanged(auth, (firebaseUser) => {
+      setUser(firebaseUser);
+      setAuthLoading(false);
+    });
+    return () => unsub();
+  }, []);
+
+  useEffect(() => {
+    if (!user) {
+      setTotalExp(0);
+      return;
+    }
+    const unsub = onSnapshot(doc(db, 'users', user.uid), (snap) => {
+      if (snap.exists()) {
+        setTotalExp(snap.data().totalExp || 0);
+      }
+    });
+    return () => unsub();
+  }, [user]);
+
+  if (authLoading) {
+    return (
+      <div className="min-h-screen bg-slate-950 flex items-center justify-center text-amber-400 font-bold text-sm">
+        Loading DevSprint...
+      </div>
+    );
+  }
+
+  if (!user) {
+    return <AuthScreen />;
+  }
 
   const navItems = [
     { id: 'home', label: 'Home / Feed', icon: Home },
@@ -29,24 +71,44 @@ export default function App() {
           <div className="app-brand-badge p-2 rounded-xl flex items-center justify-center">
             <Zap className="w-5 h-5 fill-current" />
           </div>
-          <div>
-            <span className="text-xl font-black tracking-tight text-white">
-              Dev<span className="app-brand-accent">Sprint</span>
-            </span>
-          </div>
         </div>
         
         <div className="flex items-center space-x-3">
           <div className="app-exp-pill px-3.5 py-1.5 rounded-full text-xs flex items-center space-x-2">
             <Zap className="w-4 h-4 text-amber-400 fill-amber-400 animate-pulse" />
             <span className="app-exp-label font-medium">Total EXP:</span>
-            <span className="app-exp-value font-extrabold font-mono text-sm">1,370</span>
+            <span className="app-exp-value font-extrabold font-mono text-sm">
+              {totalExp.toLocaleString()}
+            </span>
           </div>
           <button 
             onClick={() => setActiveTab('profile')} 
-            className="app-profile-btn w-9 h-9 rounded-full flex items-center justify-center cursor-pointer"
+            className="app-profile-btn w-9 h-9 rounded-full flex items-center justify-center cursor-pointer overflow-hidden"
+            title={user.displayName || user.email}
           >
-            <User className="w-4 h-4" />
+            {user.photoURL ? (
+              <img src={user.photoURL} alt="Profile" className="w-full h-full object-cover" />
+            ) : (
+              <User className="w-4 h-4" />
+            )}
+          </button>
+          <button
+            onClick={() => setActiveTab('settings')}
+            className={`app-profile-btn w-9 h-9 rounded-full flex items-center justify-center cursor-pointer ${
+              activeTab === 'settings' ? 'text-amber-400 ring-2 ring-amber-400/50' : 'text-slate-300 hover:text-amber-400'
+            }`}
+            title="Settings"
+            aria-label="Settings"
+          >
+            <Settings className="w-4 h-4" />
+          </button>
+          <button
+            onClick={logOut}
+            className="app-profile-btn w-9 h-9 rounded-full flex items-center justify-center cursor-pointer text-slate-300 hover:text-rose-400"
+            title="Sign Out"
+            aria-label="Sign Out"
+          >
+            <LogOut className="w-4 h-4" />
           </button>
         </div>
       </header>
@@ -80,11 +142,14 @@ export default function App() {
 
         {/* DYNAMIC PAGE RENDERER */}
         <main className="flex-1 overflow-y-auto p-4 md:p-8">
-          {activeTab === 'home' && <HomePage onNavigateToMissions={() => setActiveTab('missions')} />}
-          {activeTab === 'missions' && <MissionsPage />}
-          {activeTab === 'progress' && <ProgressPage />}
-          {activeTab === 'profile' && <ProfilePage />}
-          {activeTab === 'reports' && <ReportsPage />}
+          {activeTab === 'home' && (
+            <HomePage user={user} onNavigateToMissions={() => setActiveTab('missions')} />
+          )}
+          {activeTab === 'missions' && <MissionsPage user={user} />}
+          {activeTab === 'progress' && <ProgressPage user={user} />}
+          {activeTab === 'profile' && <ProfilePage user={user} />}
+          {activeTab === 'reports' && <ReportsPage user={user} />}
+          {activeTab === 'settings' && <SettingsPage user={user} />}
         </main>
       </div>
 

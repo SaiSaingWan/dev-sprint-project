@@ -51,8 +51,8 @@ export default function CertificateModal({
     PM: 'Project Manager',
   };
 
-  const displayName = userProfile?.displayName || 'Alex Developer';
-  const studentId = userProfile?.studentId ? ` (${userProfile.studentId})` : ' (DEV-88492)';
+  const displayName = userProfile?.displayName || 'DevSprint Player';
+  const studentId = userProfile?.studentId ? ` (${userProfile.studentId})` : '';
 
   const getRankBadgeInfo = (score) => {
     if (score >= 80) {

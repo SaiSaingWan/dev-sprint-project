@@ -5,14 +5,15 @@ import { calculateLifetimeRank } from '../utils/rankUtils';
 import { User, Mail, IdCard, Sparkles, Shield, Award } from 'lucide-react';
 import '../styles/ProfilePage.css';
 
-export default function ProfilePage() {
+export default function ProfilePage({ user }) {
   const [profile, setProfile] = useState(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    if (!user?.uid) return;
     async function fetchUser() {
       try {
-        const data = await getOrCreateUserProfile('user_test_client');
+        const data = await getOrCreateUserProfile(user.uid);
         setProfile(data);
       } catch (err) {
         console.error('Error fetching user profile:', err);
@@ -21,7 +22,7 @@ export default function ProfilePage() {
       }
     }
     fetchUser();
-  }, []);
+  }, [user?.uid]);
 
   if (loading) {
     return (
@@ -52,21 +53,29 @@ export default function ProfilePage() {
       <div className="profile-card rounded-2xl p-6 flex flex-col lg:flex-row items-center justify-between gap-6">
         {/* Left: Avatar & Student Identity */}
         <div className="flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
-          <div className="profile-avatar w-24 h-24 rounded-2xl flex items-center justify-center shrink-0">
-            <User className="w-12 h-12" />
+          <div className="profile-avatar w-24 h-24 rounded-2xl flex items-center justify-center shrink-0 overflow-hidden">
+            {profile?.photoURL || user?.photoURL ? (
+              <img
+                src={profile?.photoURL || user?.photoURL}
+                alt="Profile"
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              <User className="w-12 h-12" />
+            )}
           </div>
           <div className="space-y-1.5">
             <h2 className="profile-name text-2xl font-bold">
-              {profile?.displayName || 'Alex Developer'}
+              {profile?.displayName || user?.displayName || 'DevSprint Player'}
             </h2>
             <div className="profile-meta-list flex flex-wrap justify-center sm:justify-start gap-4 text-xs pt-0.5">
               <span className="flex items-center gap-1.5">
                 <IdCard className="profile-meta-icon w-4 h-4" />
-                Student ID: {profile?.studentId || 'DEV-88492'}
+                Student ID: {profile?.studentId || '—'}
               </span>
               <span className="flex items-center gap-1.5">
                 <Mail className="profile-meta-icon w-4 h-4" />
-                {profile?.email || 'alex.dev@example.com'}
+                {profile?.email || user?.email || '—'}
               </span>
             </div>
             <div className="pt-1 flex flex-wrap justify-center sm:justify-start gap-2">
@@ -120,4 +129,4 @@ export default function ProfilePage() {
       <AchievementsGrid profile={profile} />
     </div>
   );
-}
+} 

@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { getOrCreateUserProfile } from '../services/userService';
 import { db } from '../config/firebase';
-import { collection, getDocs, query, where } from 'firebase/firestore';
+import { collection, getDocs } from 'firebase/firestore';
 import {
   TrendingUp,
   Sparkles,
@@ -42,18 +42,19 @@ const ROLE_STYLES = {
   },
 };
 
-export default function ProgressPage() {
+export default function ProgressPage({ user }) {
   const [profile, setProfile] = useState(null);
   const [scenarios, setScenarios] = useState([]);
   const [attempts, setAttempts] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    if (!user?.uid) return;
     async function fetchData() {
       try {
-        const userId = 'user_test_client';
-        const user = await getOrCreateUserProfile(userId);
-        setProfile(user);
+        const userId = user.uid;
+        const userData = await getOrCreateUserProfile(userId);
+        setProfile(userData);
 
         const scSnap = await getDocs(collection(db, 'scenarios'));
         const scList = [];
@@ -61,11 +62,10 @@ export default function ProgressPage() {
         setScenarios(scList);
 
         try {
-          const attQuery = query(collection(db, 'attempts'), where('userId', '==', userId));
-          const attSnap = await getDocs(attQuery);
+          const attSnap = await getDocs(collection(db, 'users', userId, 'attempts'));
           const attList = [];
           attSnap.forEach((doc) => attList.push({ id: doc.id, ...doc.data() }));
-          attList.sort((a, b) => (a.createdAt?.seconds || 0) - (b.createdAt?.seconds || 0));
+          attList.sort((a, b) => (a.completedAt?.seconds || 0) - (b.completedAt?.seconds || 0));
           setAttempts(attList);
         } catch {
           setAttempts([]);
@@ -77,7 +77,7 @@ export default function ProgressPage() {
       }
     }
     fetchData();
-  }, []);
+  }, [user?.uid]);
 
   const analytics = useMemo(() => {
     const roleExp = profile?.roleExp || { QA: 0, Tester: 0, PM: 0 };

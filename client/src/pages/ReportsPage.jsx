@@ -5,7 +5,7 @@ import CertificateModal from '../components/CertificateModal';
 import { FileText, Award, ChevronDown, ChevronUp, Sparkles } from 'lucide-react';
 import '../styles/ReportsPage.css';
 
-export default function ReportsPage() {
+export default function ReportsPage({ user }) {
   const [scenarios, setScenarios] = useState([]);
   const [userProfile, setUserProfile] = useState(null);
   const [attempts, setAttempts] = useState([]);
@@ -18,24 +18,29 @@ export default function ReportsPage() {
   const [selectedCert, setSelectedCert] = useState(null);
 
   useEffect(() => {
+    if (!user?.uid) return;
+
     async function fetchReportsData() {
       try {
-        // 1. Fetch scenarios catalog
-        const scSnap = await getDocs(collection(db, 'scenarios'));
+        // 1. Fetch scenarios catalog, user profile, and attempts in parallel
+        const [scSnap, userSnap, attSnap] = await Promise.all([
+          getDocs(collection(db, 'scenarios')),
+          getDoc(doc(db, 'users', user.uid)),
+          getDocs(collection(db, 'users', user.uid, 'attempts')),
+        ]);
+
         const scDocs = [];
-        scSnap.forEach((doc) => scDocs.push({ id: doc.id, ...doc.data() }));
+        scSnap.forEach((d) => scDocs.push({ id: d.id, ...d.data() }));
         setScenarios(scDocs);
 
-        // 2. Fetch User Profile
-        const userSnap = await getDoc(doc(db, 'users', 'user_test_client'));
         if (userSnap.exists()) {
           setUserProfile(userSnap.data());
         }
 
-        // 3. Fetch User Attempts history
-        const attSnap = await getDocs(collection(db, 'users', 'user_test_client', 'attempts'));
         const attDocs = [];
-        attSnap.forEach((doc) => attDocs.push({ id: doc.id, ...doc.data() }));
+        attSnap.forEach((d) => attDocs.push({ id: d.id, ...d.data() }));
+        // Sort newest first so latestAttempt is accurate
+        attDocs.sort((a, b) => (b.completedAt?.seconds || 0) - (a.completedAt?.seconds || 0));
         setAttempts(attDocs);
       } catch (err) {
         console.error('Error fetching reports data:', err);
@@ -45,7 +50,7 @@ export default function ReportsPage() {
     }
 
     fetchReportsData();
-  }, []);
+  }, [user?.uid]);
 
   // Filter played scenarios (scenarios with at least 1 attempt)
   const playedScenarios = scenarios.filter((sc) =>
@@ -58,7 +63,7 @@ export default function ReportsPage() {
     const highScoreKey = `${scId}_${roleKey}`;
     const score = highScores[highScoreKey] || 0;
 
-    // Retrieve latest attempt metadata for health/morale
+    // Retrieve latest attempt metadata for health/morale/warnings/status
     const roleAttempts = attempts.filter(
       (att) =>
         (att.scenarioId === scId ||
@@ -73,6 +78,9 @@ export default function ReportsPage() {
       played: score > 0 || roleAttempts.length > 0,
       healthStatus: latestAttempt.healthStatus || 'N/A',
       moraleStatus: latestAttempt.moraleStatus || 'N/A',
+      warnings: latestAttempt.warnings ?? 0,
+      status: latestAttempt.status || (score >= 50 ? 'passed' : 'failed'),
+      failReason: latestAttempt.failReason || null,
     };
   };
 
