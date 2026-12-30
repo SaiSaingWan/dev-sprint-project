@@ -1,0 +1,57 @@
+.admin-theme {
+  --admin-bg: #0d1420;
+  --admin-surface: #151f2e;
+  --admin-surface-raised: #1b283a;
+  --admin-line: #2b3a50;
+  --admin-text: #f3f5fa;
+  --admin-muted: #aab6c8;
+  --admin-gold: #f8bd43;
+  min-height: 100vh;
+  background: var(--admin-bg);
+  color: var(--admin-text);
+  color-scheme: dark;
+}
+
+.admin-theme .bg-paper { background-color: var(--admin-bg); }
+.admin-theme .bg-white { background-color: var(--admin-surface); }
+.admin-theme .bg-command { background-color: #101927; }
+.admin-theme .bg-ice { background-color: #243247; }
+.admin-theme .bg-royal { background-color: #30435e; }
+.admin-theme .bg-mission { background-color: var(--admin-gold); }
+.admin-theme .text-command { color: var(--admin-text); }
+.admin-theme .text-royal { color: var(--admin-gold); }
+.admin-theme .text-inkmuted { color: var(--admin-muted); }
+.admin-theme .border-line { border-color: var(--admin-line); }
+.admin-theme [class*="border-[#"] { border-color: var(--admin-line); }
+
+.admin-theme [class*="bg-[#f8faff]"],
+.admin-theme [class*="bg-[#f7faff]"],
+.admin-theme [class*="bg-[#f6f9ff]"],
+.admin-theme [class*="bg-[#f1f5ff]"] { background-color: var(--admin-surface-raised); }
+.admin-theme [class*="bg-[#fff0cc]"],
+.admin-theme [class*="bg-[#fff7e3]"],
+.admin-theme [class*="bg-[#fff9e9]"] { background-color: #3a3020; }
+.admin-theme [class*="bg-[#e7eefc]"] { background-color: #243247; }
+.admin-theme [class*="bg-[#e2efe8]"] { background-color: #20372f; }
+.admin-theme [class*="bg-[#fbe7ea]"] { background-color: #402832; }
+.admin-theme [class*="text-[#245940]"] { color: #a6ddbf; }
+.admin-theme [class*="text-[#745013]"] { color: #f0cc79; }
+.admin-theme [class*="text-[#8f3042]"] { color: #ffb4c0; }
+.admin-theme [class*="text-[#304987]"] { color: #c7d5f4; }
+
+.admin-theme input,
+.admin-theme select,
+.admin-theme textarea {
+  border-color: var(--admin-line);
+  background-color: #101927;
+  color: var(--admin-text);
+}
+
+.admin-theme input::placeholder,
+.admin-theme textarea::placeholder { color: #8795aa; }
+.admin-theme option { background: var(--admin-surface); color: var(--admin-text); }
+.admin-theme progress { accent-color: var(--admin-gold); }
+.admin-theme .hover\:bg-paper:hover { background-color: var(--admin-surface-raised); }
+.admin-theme .hover\:bg-ice:hover { background-color: #2b3c54; }
+.admin-theme dialog { border-color: var(--admin-line); background-color: var(--admin-surface); color: var(--admin-text); }
+.admin-theme dialog::backdrop { background: rgb(3 7 14 / 72%); }
